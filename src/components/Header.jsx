@@ -18,7 +18,7 @@ const Header = ({ theme, onThemeChange }) => {
     <>
       <nav className="navbar" aria-label="Primary navigation">
         <div className="nav-inner">
-          <a className="brand" href="#top" aria-label="Youness Boutahary home">
+          <a className="brand" href="#top" aria-label="Youness Boutahar home">
             <span>YB</span>
           </a>
           <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="nav-links" onClick={() => setMenuOpen(!menuOpen)}>
@@ -37,7 +37,7 @@ const Header = ({ theme, onThemeChange }) => {
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow"><span></span> Available for opportunities</p>
-            <h1>Youness <strong>Boutahary</strong></h1>
+            <h1>Youness <strong>Boutahar</strong></h1>
             <p className="hero-role">{profile.title}</p>
             <p className="hero-description">I build modern web and mobile applications, transforming ideas into reliable, scalable, and user-friendly digital products.</p>
             <div className="hero-actions">

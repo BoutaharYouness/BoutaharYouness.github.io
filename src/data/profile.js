@@ -1,13 +1,13 @@
 export const profile = {
-  name: "Youness Boutahary",
+  name: "Youness Boutahar",
   title: "Full-Stack Developer & Mobile Application Developer",
   location: "Morocco",
   email: "boutahar.youness.dev@gmail.com",
-  github: "https://github.com/BoutaharYouness",
+  github: "https://github.com/Boutaharouness",
   linkedin: "",
   whatsapp: "",
   cvUrl: "",
-  portfolioUrl: "https://boutaharyouness.github.io/",
+  portfolioUrl: "https://Boutaharouness.github.io/",
 };
 
 export const projects = [
@@ -73,7 +73,7 @@ export const projects = [
     description: "A ride-hailing application prototype for rider and driver experiences.",
     technologies: ["Android Studio", "Java", "Firebase", "Google Maps APIs"],
     highlights: ["Separate rider and driver applications", "Firebase integration", "Maps and location APIs", "Ride request flow"],
-    github: "https://github.com/BoutaharYouness/uber_clone_apps_android_studio",
+    github: "https://github.com/Boutaharouness/uber_clone_apps_android_studio",
     demo: "",
     playStore: "",
   },
@@ -84,8 +84,8 @@ export const projects = [
     description: "A real-time computer vision application that detects facial landmarks and signs of drowsiness through eye closure analysis.",
     technologies: ["Python", "OpenCV", "dlib", "imutils", "NumPy", "pygame"],
     highlights: ["Webcam face detection", "68 facial landmark tracking", "Eye aspect ratio analysis", "Real-time drowsiness alarm", "Detection status display"],
-    github: "https://github.com/BoutaharYouness/Sleep-Detector-main",
-    demo: "https://github.com/BoutaharYouness/Sleep-Detector-main#demo",
+    github: "https://github.com/Boutaharouness/Sleep-Detector-main",
+    demo: "https://github.com/Boutaharouness/Sleep-Detector-main#demo",
     playStore: "",
   },
 ];

@@ -3,5 +3,5 @@ import App from './App';
 
 test('renders portfolio identity', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { name: /Youness Boutahary/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /Youness Boutahar/i })).toBeInTheDocument();
 });

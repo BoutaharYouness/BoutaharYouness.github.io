@@ -1,4 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
-Sitemap: https://boutaharyouness.github.io/sitemap.xml
+Sitemap: https://Boutaharouness.github.io/sitemap.xml

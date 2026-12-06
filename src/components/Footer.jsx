@@ -59,7 +59,7 @@ const Footer = () => {
           </form>
         </div>
         <div className="container footer-bottom">
-          <p>© {year} Youness Boutahary</p>
+          <p>© {year} Youness Boutahar</p>
           <p>Morocco · Full-Stack & Mobile Development</p>
         </div>
       </footer>
