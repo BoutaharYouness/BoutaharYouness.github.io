@@ -1,77 +1,66 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { profile } from '../data/profile';
 
-const Header = () => {
+const Header = ({ theme, onThemeChange }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const closeMenu = () => setMenuOpen(false);
+    window.addEventListener('resize', closeMenu);
+    return () => window.removeEventListener('resize', closeMenu);
+  }, []);
+
+  const links = [
+    ['About', 'about'], ['Skills', 'skills'], ['Projects', 'projects'], ['Experience', 'experience'], ['Contact', 'contact'],
+  ];
+
   return (
-    <header className="section" style={{ background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)' }}>
-      <div className="container">
-        <div className="digital-font" style={{ textAlign: 'center' }}>
-          <h1 style={{ 
-            fontSize: '4rem', 
-            color: '#ffcc00',
-            animation: 'glow 3s ease-in-out infinite',
-            marginBottom: '10px'
-          }}>
-            YOUNESS BOUTAHAR
-          </h1>
-          <h2 style={{ 
-            fontSize: '2rem', 
-            color: '#ff0033',
-            marginBottom: '20px'
-          }}>
-            INGÉNIEUR INFORMATIQUE
-          </h2>
-          <div style={{ marginBottom: '30px' }}>
-            <p style={{ fontSize: '1.2rem', color: '#f5f5f5' }}>
-              +212 35892502
-            </p>
-            <p style={{ fontSize: '1.2rem', color: '#ffcc00' }}>
-              boutahar.youness.dev@gmail.com
-            </p>
+    <>
+      <nav className="navbar" aria-label="Primary navigation">
+        <div className="nav-inner">
+          <a className="brand" href="#top" aria-label="Youness Boutahary home">
+            <span>YB</span>
+          </a>
+          <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="nav-links" onClick={() => setMenuOpen(!menuOpen)}>
+            <span></span><span></span><span></span>
+          </button>
+          <div id="nav-links" className={`nav-links ${menuOpen ? 'open' : ''}`}>
+            {links.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </div>
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            gap: '20px',
-            marginTop: '30px'
-          }}>
-            <a href="#about" className="digital-font" style={{
-              padding: '12px 30px',
-              background: 'transparent',
-              border: '2px solid #ff0033',
-              color: '#ff0033',
-              textDecoration: 'none',
-              transition: 'all 0.3s',
-              cursor: 'pointer'
-            }} onMouseEnter={(e) => {
-              e.target.style.background = '#ff0033';
-              e.target.style.color = '#000';
-            }} onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#ff0033';
-            }}>
-              EXPLORER
-            </a>
-            <a href="#contact" className="digital-font" style={{
-              padding: '12px 30px',
-              background: 'transparent',
-              border: '2px solid #ffcc00',
-              color: '#ffcc00',
-              textDecoration: 'none',
-              transition: 'all 0.3s',
-              cursor: 'pointer'
-            }} onMouseEnter={(e) => {
-              e.target.style.background = '#ffcc00';
-              e.target.style.color = '#000';
-            }} onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#ffcc00';
-            }}>
-              CONTACT
-            </a>
+          <button className="theme-button" type="button" onClick={onThemeChange} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+            {theme === 'dark' ? '☀' : '☾'}
+          </button>
+        </div>
+      </nav>
+      <header id="top" className="hero">
+        <div className="hero-glow" aria-hidden="true"></div>
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow"><span></span> Available for opportunities</p>
+            <h1>Youness <strong>Boutahary</strong></h1>
+            <p className="hero-role">{profile.title}</p>
+            <p className="hero-description">I build modern web and mobile applications, transforming ideas into reliable, scalable, and user-friendly digital products.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">View My Projects</a>
+              <a className="button button-secondary" href="#contact">Hire Me</a>
+            </div>
+            <div className="hero-links">
+              <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+              {profile.cvUrl ? <a href={profile.cvUrl} download>Download CV ↓</a> : <a href={`mailto:${profile.email}?subject=CV request`}>Request CV</a>}
+            </div>
+          </div>
+          <div className="hero-visual" aria-label="Developer workspace illustration">
+            <div className="code-window">
+              <div className="window-bar"><i></i><i></i><i></i><span>portfolio.dart</span></div>
+              <pre><code><span>class</span> <b>Developer</b> {'{'}{"\n"}  <em>final</em> name = <q>'Youness'</q>;{"\n"}  <em>final</em> location = <q>'Morocco'</q>;{"\n"}{"\n"}  <b>Future&lt;Product&gt;</b> build() {"{"}{"\n"}    <em>return</em> createWithQuality();{"\n"}  {"}"}{"\n"}{"}"}</code></pre>
+            </div>
+            <div className="orbit orbit-one"></div>
+            <div className="orbit orbit-two"></div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 };
 

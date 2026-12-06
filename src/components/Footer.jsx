@@ -1,119 +1,69 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { profile } from '../data/profile';
+
+const services = [
+  ["Android Application Development", "Native Android solutions with practical architecture and device integration."],
+  ["Flutter Cross-Platform Applications", "Consistent mobile experiences built from a shared codebase."],
+  ["Full-Stack Web Development", "Connected frontend, backend, database, and deployment workflows."],
+  ["Spring Boot Backend Development", "Structured APIs and server-side applications with Java."],
+  ["Angular Frontend Development", "Modern, maintainable interfaces for web applications."],
+  ["API & Database Integration", "Reliable service integration and persistent application data."],
+];
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const year = new Date().getFullYear();
+
+  const submit = (event) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`);
+    setSent(true);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  };
 
   return (
-    <footer id="contact" className="section" style={{ 
-      background: 'linear-gradient(135deg, #1a1a1a 0%, #000000 100%)',
-      borderTop: '2px solid #ff0033'
-    }}>
-      <div className="container">
-        <div style={{ textAlign: 'center' }}>
-          <h2 className="digital-font" style={{ 
-            fontSize: '2.5rem',
-            color: '#ffcc00',
-            marginBottom: '30px'
-          }}>
-            CONTACT
-          </h2>
-          
-          <div style={{ 
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '40px',
-            marginBottom: '40px',
-            flexWrap: 'wrap'
-          }}>
-            <div>
-              <div style={{ color: '#ff0033', marginBottom: '10px' }}>TÉLÉPHONE</div>
-              <div style={{ fontSize: '1.2rem' }}>+212 35892502</div>
-            </div>
-            <div>
-              <div style={{ color: '#ff0033', marginBottom: '10px' }}>EMAIL</div>
-              <div style={{ fontSize: '1.2rem', color: '#ffcc00' }}>
-                boutahar.youness.dev@gmail.com
-              </div>
-            </div>
-            <div>
-              <div style={{ color: '#ff0033', marginBottom: '10px' }}>DISPONIBILITÉ</div>
-              <div style={{ fontSize: '1.2rem' }}>Immédiate</div>
-            </div>
+    <>
+      <section className="section services-section" aria-labelledby="services-heading">
+        <div className="container">
+          <div className="section-heading">
+            <p>06 / Services</p>
+            <h2 id="services-heading">What I can help you build.</h2>
           </div>
-          
-          <div style={{ 
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '20px',
-            marginBottom: '40px'
-          }}>
-            <a href="#" className="digital-font" style={{
-              padding: '10px 25px',
-              background: 'transparent',
-              border: '2px solid #ff0033',
-              color: '#ff0033',
-              textDecoration: 'none',
-              transition: 'all 0.3s',
-              fontSize: '0.9rem'
-            }} onMouseEnter={(e) => {
-              e.target.style.background = '#ff0033';
-              e.target.style.color = '#000';
-            }} onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#ff0033';
-            }}>
-              LINKEDIN
-            </a>
-            <a href="#" className="digital-font" style={{
-              padding: '10px 25px',
-              background: 'transparent',
-              border: '2px solid #ffcc00',
-              color: '#ffcc00',
-              textDecoration: 'none',
-              transition: 'all 0.3s',
-              fontSize: '0.9rem'
-            }} onMouseEnter={(e) => {
-              e.target.style.background = '#ffcc00';
-              e.target.style.color = '#000';
-            }} onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#ffcc00';
-            }}>
-              GITHUB
-            </a>
-            <a href="#" className="digital-font" style={{
-              padding: '10px 25px',
-              background: 'transparent',
-              border: '2px solid #fff',
-              color: '#fff',
-              textDecoration: 'none',
-              transition: 'all 0.3s',
-              fontSize: '0.9rem'
-            }} onMouseEnter={(e) => {
-              e.target.style.background = '#fff';
-              e.target.style.color = '#000';
-            }} onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#fff';
-            }}>
-              CV PDF
-            </a>
-          </div>
-          
-          <div style={{ 
-            borderTop: '1px solid #333',
-            paddingTop: '20px',
-            color: '#666',
-            fontSize: '0.9rem'
-          }}>
-            <p>© {currentYear} Youness BOUTAHAR. Tous droits réservés.</p>
-            <p style={{ marginTop: '10px', color: '#ff0033' }}>
-              Portfolio développé avec ReactJS • Design numérique
-            </p>
+          <div className="services-grid">
+            {services.map(([title, text]) => (
+              <article key={title}><span>↗</span><h3>{title}</h3><p>{text}</p></article>
+            ))}
           </div>
         </div>
-      </div>
-    </footer>
+      </section>
+      <footer id="contact" className="footer">
+        <div className="container contact-grid">
+          <div className="contact-copy">
+            <p className="eyebrow"><span></span> Let's work together</p>
+            <h2>Have a project in mind?</h2>
+            <p>Tell me about your idea, the problem you're solving, or the application you want to improve.</p>
+            <a className="email-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+            <div className="social-links">
+              <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={submit}>
+            <label>Name<input required type="text" value={form.name} onChange={(e) => setForm({...form, name: e.target.value})} /></label>
+            <label>Email<input required type="email" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} /></label>
+            <label>Project details<textarea required rows="5" value={form.message} onChange={(e) => setForm({...form, message: e.target.value})}></textarea></label>
+            <button className="button button-primary" type="submit">Send Message</button>
+            {sent && <p className="form-status" role="status">Your email application should open with the prepared message.</p>}
+          </form>
+        </div>
+        <div className="container footer-bottom">
+          <p>© {year} Youness Boutahary</p>
+          <p>Morocco · Full-Stack & Mobile Development</p>
+        </div>
+      </footer>
+    </>
   );
 };
 

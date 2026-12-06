@@ -1,120 +1,76 @@
-import React from 'react';
-
-const academicProjects = [
-  {
-    title: "Dashboard Node-Red pour Robot Car",
-    period: "Septembre 2022 – Novembre 2022",
-    institution: "ESPRIT",
-    description: "Tableau de bord pour commander et monitorer un robot mobile",
-    tasks: [
-      "Récupération des données de batterie en temps réel",
-      "Localisation sur Google Maps via ESP8266",
-      "Communication MQTT pour transmission des données"
-    ],
-    technologies: ["Node-Red", "MQTT Broker", "Arduino IDE", "ESP8266"]
-  },
-  {
-    title: "Système d'Affichage Publicitaire Intelligent",
-    period: "Octobre 2020 – Mai 2021",
-    institution: "ESPRIT",
-    description: "Système d'affichage intelligent avec gestion dynamique des publicités",
-    tasks: [
-      "Conception et développement du système",
-      "Interface utilisateur pour création/modification/suppression de publicités",
-      "Intégration matérielle avec Raspberry Pi"
-    ],
-    technologies: ["Firebase", "ReactJS", "Node.js", "C", "Raspberry Pi", "MQTT", "NodeMCU"]
-  }
-];
+import React, { useEffect, useState } from 'react';
+import { projects } from '../data/profile';
 
 const Projects = () => {
+  const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    const close = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    document.addEventListener('keydown', close);
+    document.body.classList.add('modal-open');
+    return () => {
+      document.removeEventListener('keydown', close);
+      document.body.classList.remove('modal-open');
+    };
+  }, [selected]);
+
   return (
-    <section id="projects" className="section" style={{ background: '#0a0a0a' }}>
+    <section id="projects" className="section">
       <div className="container">
-        <h2 className="section-title digital-font">// PROJETS ACADÉMIQUES</h2>
-        
-        <div style={{ display: 'grid', gap: '30px', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))' }}>
-          {academicProjects.map((project, index) => (
-            <div key={index} className="project-card">
-              <div style={{ 
-                display: 'flex', 
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                marginBottom: '15px'
-              }}>
-                <h3 style={{ color: '#ffcc00', fontSize: '1.2rem' }}>
-                  {project.title}
-                </h3>
-                <span style={{ 
-                  background: '#ff0033', 
-                  color: '#000',
-                  padding: '3px 10px',
-                  borderRadius: '4px',
-                  fontSize: '0.8rem',
-                  fontWeight: 'bold'
-                }}>
-                  {project.institution}
-                </span>
-              </div>
-              
-              <div style={{ 
-                color: '#ff0033', 
-                marginBottom: '15px',
-                fontSize: '0.9rem'
-              }}>
-                {project.period}
-              </div>
-              
-              <p style={{ marginBottom: '20px', color: '#b3b3b3' }}>
-                {project.description}
-              </p>
-              
-              <div style={{ marginBottom: '20px' }}>
-                <h4 style={{ color: '#ffcc00', marginBottom: '10px', fontSize: '1rem' }}>
-                  Tâches principales :
-                </h4>
-                <ul style={{ paddingLeft: '20px' }}>
-                  {project.tasks.map((task, i) => (
-                    <li key={i} style={{ marginBottom: '5px', fontSize: '0.9rem' }}>{task}</li>
-                  ))}
-                </ul>
-              </div>
-              
-              <div>
-                <h4 style={{ color: '#ff0033', marginBottom: '10px', fontSize: '1rem' }}>
-                  Environnement technique :
-                </h4>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  {project.technologies.map((tech, i) => (
-                    <span key={i} className="tech-tag">{tech}</span>
-                  ))}
+        <div className="section-heading">
+          <p>03 / Featured projects</p>
+          <h2>Selected work and experiments.</h2>
+        </div>
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <article className="project-card" key={project.name}>
+              <button className="project-preview" type="button" onClick={() => setSelected(project)} aria-label={`View details for ${project.name}`}>
+                <div className={`preview-art preview-${index % 4}`}>
+                  <div className="phone-frame">
+                    <div className="phone-speaker"></div>
+                    <span>{project.name.slice(0, 2).toUpperCase()}</span>
+                  </div>
+                </div>
+                <div className="preview-status">{project.status}</div>
+              </button>
+              <div className="project-content">
+                <p className="project-category">{project.category}</p>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <div className="project-tags">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                <div className="project-actions">
+                  <button type="button" onClick={() => setSelected(project)}>View Details</button>
+                  {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live Demo ↗</a>}
+                  {project.playStore && <a href={project.playStore} target="_blank" rel="noreferrer">Google Play ↗</a>}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-        
-        {/* Section Formation */}
-        <div style={{ marginTop: '80px' }}>
-          <h2 className="section-title digital-font">// FORMATION</h2>
-          <div style={{ 
-            background: 'rgba(255, 204, 0, 0.05)',
-            borderLeft: '4px solid #ffcc00',
-            padding: '30px',
-            marginTop: '30px'
-          }}>
-            <h3 style={{ color: '#ffcc00', fontSize: '1.5rem', marginBottom: '10px' }}>
-              Ingénieur en Informatique
-            </h3>
-            <p style={{ color: '#ff0033', fontSize: '1.1rem', marginBottom: '5px' }}>
-              ESPRIT - École Supérieure Privée d'Ingénierie et de Technologies
-            </p>
-            <p style={{ color: '#b3b3b3' }}>
-              Spécialisation en développement logiciel et systèmes informatiques
-            </p>
+      </div>
+
+      {selected && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
+          <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+            <button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close project details">×</button>
+            <p className="project-category">{selected.category}</p>
+            <h2 id="project-modal-title">{selected.name}</h2>
+            <p className="modal-description">{selected.description}</p>
+            <h3>Key highlights</h3>
+            <ul>{selected.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+            <div className="project-tags">{selected.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
+            <div className="project-actions modal-actions">
+              {selected.github && <a className="button button-primary" href={selected.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+              {selected.demo && <a className="button button-secondary" href={selected.demo} target="_blank" rel="noreferrer">Live Demo ↗</a>}
+              {selected.playStore && <a className="button button-secondary" href={selected.playStore} target="_blank" rel="noreferrer">Google Play ↗</a>}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 };

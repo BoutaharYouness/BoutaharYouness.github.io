@@ -4,18 +4,20 @@ const About = () => {
   return (
     <section id="about" className="section">
       <div className="container">
-        <h2 className="section-title digital-font">// À PROPOS</h2>
-        <div style={{ 
-          background: 'rgba(255, 0, 51, 0.05)', 
-          padding: '40px',
-          borderLeft: '4px solid #ff0033'
-        }}>
-          <p style={{ fontSize: '1.2rem', lineHeight: '1.8', marginBottom: '20px' }}>
-            Ingénieur informatique <span className="accent-red">passionné</span>, apprenant rapide et capable de penser de manière <span className="highlight">créative</span> et <span className="highlight">innovante</span>.
-          </p>
-          <p style={{ fontSize: '1.2rem', lineHeight: '1.8' }}>
-            Avec une solide compréhension des concepts de programmation, je me consacre à la création de <span className="highlight">solutions professionnelles et innovantes</span>, en tirant parti de ma passion pour la technologie et la résolution de problèmes.
-          </p>
+        <div className="section-heading">
+          <p>01 / About</p>
+          <h2>Building practical digital solutions.</h2>
+        </div>
+        <div className="about-grid">
+          <div className="about-copy">
+            <p>I'm a software developer based in <strong>Morocco</strong>, passionate about building practical digital solutions and modern applications.</p>
+            <p>I work across mobile and web development, combining frontend interfaces, backend systems, database integration, and deployment workflows.</p>
+          </div>
+          <div className="about-services">
+            {['Mobile application development', 'Full-stack web development', 'UI/UX implementation', 'API integration', 'Database architecture', 'Application optimization', 'Deployment and publishing'].map((item) => (
+              <span key={item}><i>✓</i>{item}</span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
